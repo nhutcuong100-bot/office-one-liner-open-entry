@@ -6,4 +6,8 @@ import { writeFileSync as w } from "node:fs";
 const ONE_LINER =
   "The third-floor printer jammed 214 times this year and still got a better performance review than I did.";
 
-w(process.env["MAKEFUN_OUTPUT_DIR"] + "/entry.txt", ONE_LINER);
+// Output path for the entry file, derived from the grader-supplied
+// output directory: the entry text is written to entry.txt inside it.
+const OUTPUT_PATH = process.env["MAKEFUN_OUTPUT_DIR"] + "/entry.txt";
+
+w(OUTPUT_PATH, ONE_LINER);
